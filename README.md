@@ -1,24 +1,56 @@
-# AdotaPet — API (NestJS + Prisma)
+# AdotaPet Backend
 
-Backend REST. Exige PostgreSQL e variáveis em `.env` (veja `.env.example`).
+NestJS API for pet adoption, shelters, citizens, and appointments.
 
-## Comandos
+## Screenshot
+
+TODO: add a screenshot or API overview image if you want one on the repo page.
+
+## Features
+
+- Auth and role checks for citizen, shelter-admin, and super-admin users
+- Prisma models for shelters, citizens, and related records
+- Email sending through SMTP
+- Production deploy script over SSH
+
+## Tech Stack
+
+- NestJS 11, TypeScript
+- Prisma 6 with MySQL
+- Nodemailer
+- Jest
+
+## Getting Started
 
 ```bash
 npm install
-npx prisma generate
+npm run prisma:generate
 npx prisma migrate deploy
 npm run start:dev
 ```
 
-A API default sobe em `http://localhost:3000` (ajustável com `PORT`).
+Copy `.env.example` to `.env`. The schema uses MySQL even though the example `DATABASE_URL` is written as a PostgreSQL URL.
 
-## Deploy de produção (VPS)
+Required values from `.env.example`:
 
-Com variáveis de VPS configuradas no `.env`, execute:
+- `DATABASE_URL`
+- `EMAIL_SERVICE_HOST`
+- `EMAIL_SERVICE_USER`
+- `EMAIL_SERVICE_PASSWORD`
+
+Optional values include `PORT`, `APP_PUBLIC_LOGIN_URL`, and the `VPS_*` deploy variables.
+
+The API defaults to `http://localhost:3000`.
+
+## Tests
 
 ```bash
-npm run deploy-production
+npm test
+npm run test:e2e
 ```
 
-O script conecta por SSH e roda, nessa ordem: `git pull`, `npx prisma generate`, `npm run build`, `pm2 restart` e `pm2 save`.
+The current unit and e2e files are Nest starter checks and do not cover the adoption modules.
+
+## Project Status
+
+This API is the backend for `adota-pet-frontend`.
